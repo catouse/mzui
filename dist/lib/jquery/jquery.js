@@ -1,5 +1,5 @@
 /*!
- * MZUI: jquery - v1.0.1
+ * MZUI: jquery - v1.1.0
  * https://github.com/easysoft/mzui.git
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  */
