@@ -1,6 +1,7 @@
 /*!
- * MZUI: doc - v1.0.1 - 2021-04-27
- * Copyright (c) 2021 cnezsoft.com; Licensed MIT
+ * MZUI: doc - v1.0.1
+ * https://github.com/easysoft/mzui.git
+ * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  */
 
 /* ========================================================================
@@ -50,18 +51,6 @@ $(function() {
             $tocList.empty();
         },
         displayed: function(options) {
-            var $parent = $headNav.children('.active');
-            var parentName = $parent.data('pageName');
-            var parentTitle = $parent.text();
-            var $element = $(options.element);
-            var elementName = $element.attr('href').replace('doc/part/', '').replace('examples/', '');
-            var gaOptions = {
-                hitType: 'pageview',
-                page: window.location.pathname + '#' + parentName + '/' + elementName,
-                title: parentTitle + ' > ' + $element.text()
-            };
-            ga('send', gaOptions);
-
             $fabNav.toggleClass('hidden', !$partial.find('.section').children('.heading').children('.title').length);
         }
     });
@@ -79,7 +68,8 @@ $(function() {
                 var $section = $(this);
                 var sectionId = 'section-' + idx;
                 $section.attr('id', sectionId);
-                $tocList.append('<a class="item" data-target="#' + sectionId + '">' + $section.children('.heading').find('.title').text() + '</a>')
+                $tocList.append($('<a class="item"/>').attr('data-target', '#' + sectionId)
+                    .text($section.children('.heading').find('.title').text()));
             });
             $modalHeading.text($('#navs > .active').text());
         },

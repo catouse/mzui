@@ -1,6 +1,7 @@
 /*!
- * MZUI: standard - v1.0.1 - 2021-04-27
- * Copyright (c) 2021 cnezsoft.com; Licensed MIT
+ * MZUI: standard - v1.0.1
+ * https://github.com/easysoft/mzui.git
+ * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  */
 
 /* ========================================================================
@@ -10,7 +11,11 @@
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-window.CoreLib = window['jQuery'] || window['Zepto'];
+window.CoreLib = window.jQuery || window.Zepto;
+
+if(!window.CoreLib) {
+    throw new Error('MZUI requires jQuery (or Zepto) to be loaded before mzui.js.');
+}
 
 !(function($){
     'use strict';
@@ -22,11 +27,11 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             $(relativeElement).trigger(event, params);
             result = event.result;
         }
-        if($.isFunction(func)) {
-            result = func.apply(proxy, $.isArray(params) ? params : [params]);
+        if(typeof func === 'function') {
+            result = func.apply(proxy, Array.isArray(params) ? params : [params]);
         }
         return result;
-    }
+    };
 
     $.fn.callEvent = function(component, name, params) {
         return $.callEvent(name, component.options ? component.options[name] : null, component, this, params);
@@ -45,7 +50,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                 if(defaultOptions) options = $.extend(options, defaultOptions);
 
                 if(!data) $this.data(NAME, (data = new _Constructor($this, options)));
-                if(typeof option == 'string') data[option].apply(data, $.isArray(params) ? params : [params]);
+                if(typeof option == 'string') data[option].apply(data, Array.isArray(params) ? params : [params]);
             });
         };
 
@@ -53,7 +58,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
         $.fn[fnName].noConflict = function() {
             $.fn[fnName] = old;
-            return this
+            return this;
         };
     };
 
@@ -106,11 +111,26 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     };
 
     $.calValue = function(anything, proxy, params) {
-        return $.isFunction(anything) ? anything.apply(proxy, $.isArray(params) ? params : [params]) : anything;
+        return typeof anything === 'function' ? anything.apply(proxy, Array.isArray(params) ? params : [params]) : anything;
     };
 
     $.is$ = function(obj) {
-        return window.jQuery === $ ? (obj instanceof jQuery) : $.zepto.isZ(obj)
+        return window.jQuery === $ ? (obj instanceof window.jQuery) : $.zepto.isZ(obj);
+    };
+
+    var HTML_ESCAPES = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    $.escapeHtml = function(str) {
+        if(str === null || str === undefined) return '';
+        return String(str).replace(/[&<>"']/g, function(chr) {
+            return HTML_ESCAPES[chr];
+        });
     };
 
     $.isStr = function(x) {
@@ -133,7 +153,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-!(function($, undefined, window, document){
+!(function($, window, document){
     'use strict';
 
     var uuid                = 1200,
@@ -232,7 +252,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
         var that = this;
         var fillContent = function(content) {
             var template = options.template;
-            if($.isFunction(template)) {
+            if(typeof template === 'function') {
                 content = template(content, options);
             } else if($.isStr(template)) {
                 content = $.format(template, content);
@@ -311,7 +331,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     };
 
     Display.prototype.show = function(extraOptions, callback) {
-        if($.isFunction(extraOptions)) {
+        if(typeof extraOptions === 'function') {
             callback = extraOptions;
             extraOptions = null;
         }
@@ -377,21 +397,21 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             placement = $.calValue(placement, that, options);
             if(placement) {
                 if($.isStr(placement) && placement[0] == '{') {
-                    placement = $.parseJSON(placement);
+                    placement = JSON.parse(placement);
                 }
-                var $body = $('body');
+                var bounding;
                 if($.isPlainObject(placement)) {
                     $target.css(placement);
                 } else if(placement === 'overlay') {
-                    var bounding = $element[0].getBoundingClientRect();
+                    bounding = $element[0].getBoundingClientRect();
                     $target.css({position: 'absolute', left: bounding.left, top: bounding.top, width: bounding.width, height: bounding.height});
                 } else if(placement.indexOf('beside') === 0) {
                     $target.css({position: 'fixed'});
                     placement = placement.split('-');
                     var $win = $(window);
+                    bounding = $element[0].getBoundingClientRect();
                     var beside = placement[1] || 'auto',
                         floatSide = placement[2] || 'center',
-                        bounding = $element[0].getBoundingClientRect(),
                         width = $target.width(),
                         height = $target.height(),
                         wWidth = $win.width(),
@@ -413,7 +433,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                             beside = 'right';
                         } else if(width <= eLeft) {
                             beside = 'left';
-                        } else beside = 'bottom'
+                        } else beside = 'bottom';
                     }
 
                     var bestLeft = floatStart ? eLeft : (floatEnd ? (eLeft + eWidth) : (eLeft + eWidth/2 - width/2)),
@@ -472,7 +492,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
                 var autoHide = options.autoHide;
                 if(autoHide) {
-                    that.animateCall = setTimeout(function(){that.hide()}, $.isNum(autoHide) ? autoHide : 5000);
+                    that.animateCall = setTimeout(function(){that.hide();}, $.isNum(autoHide) ? autoHide : 5000);
                 }
 
                 that.animateCall = setTimeout(function() {
@@ -523,7 +543,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     };
 
     Display.prototype.hide = function(extraOptions, callback) {
-        if($.isFunction(extraOptions)) {
+        if(typeof extraOptions === 'function') {
             callback = extraOptions;
             extraOptions = null;
         }
@@ -643,7 +663,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     Display.all = {};
 
     Display.dismiss = function(name, callback) {
-        if($.isFunction(name)) {
+        if(typeof name === 'function') {
             callback = name;
             name = '';
         }
@@ -660,12 +680,12 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
         $('body').on(TAP_EVENT_NAME, '[data-dismiss="' + STR_DISPLAY + '"]', function() {
             var $this = $(this), dataName = 'data-' + STR_DISPLAY + '-name';
-            name = $this.attr(dataName);
+            var name = $this.attr(dataName);
             if(!name || name == 'null' || name == 'undefined') name = $this.closest('.' + STR_DISPLAY).attr(dataName);
             Display.dismiss(name);
         });
     });
-}(CoreLib, undefined, window, document));
+}(CoreLib, window, document));
 
 /* ========================================================================
  * MZUI: display.plugs.js
@@ -674,7 +694,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-!(function($, undefined){
+!(function($){
     'use strict';
 
     if(!$.Display) {
@@ -694,8 +714,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
     $.Display.plugs({
         dropdown: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 backdrop: isUndefinedThen(options.backdrop, 'clean'),
                 source: options.target ? null : function() {
@@ -708,8 +727,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             });
         },
         popover: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 arrow: isUndefinedThen(options.arrow, true),
                 backdrop: isUndefinedThen(options.backdrop, 'clean'),
@@ -722,7 +740,6 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             });
         },
         messager: function(options) {
-            var that = this;
             return $.extend(options, {
                 autoHide: isUndefinedThen(options.autoHide, true),
                 animate: (options.animate === undefined || options.animate === true) ? 'scale-suggest fade' : options.animate,
@@ -730,8 +747,12 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                 closeButton: isUndefinedThen(options.closeButton, true),
                 template: function(content, options) {
                     var $messager = $(options.source || '<div class="messager list-item"/>');
-                    if(options.icon) $messager.append('<div class="avatar"><i class="icon icon-' + options.icon + '"/></div>');
-                    $messager.append('<div class="title">' + content + '</div>');
+                    if(options.icon) {
+                        $messager.append($('<div class="avatar"/>').append($('<i/>').addClass('icon icon-' + options.icon)));
+                    }
+                    // Content is escaped unless the caller opts into markup.
+                    var $title = $('<div class="title"/>');
+                    $messager.append(options.html ? $title.html(content) : $title.text(content));
                     if(options.closeButton) {
                         $messager.append('<button class="btn muted" type="button" data-dismiss="display"><i class="icon icon-remove"></i></button>');
                     }
@@ -743,8 +764,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             });
         },
         modal: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 backdrop: isUndefinedThen(options.backdrop, 'modal-backdrop fade'),
                 source: options.target ? null : function() {
@@ -795,7 +815,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
         };
     });
     $.messager = messager;
-}(CoreLib, undefined));
+}(CoreLib));
 
 /* ========================================================================
  * MZUI: scroll-listener.js
@@ -879,7 +899,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
  * ======================================================================== */
 
 
-!(function($, Math, undefined) {
+!(function($, Math) {
     'use strict';
 
     var hexReg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/,
@@ -1160,7 +1180,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     }
 
     function isColor(hex) {
-        return typeof(hex) === STR_STRING && (hex.toLowerCase() === 'transparent' || hexReg.test($.trim(hex.toLowerCase())));
+        return typeof(hex) === STR_STRING && (hex.toLowerCase() === 'transparent' || hexReg.test(hex.toLowerCase().trim()));
     }
 
     function hslToRgb(hsl) {
@@ -1218,7 +1238,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
     $.Color = Color;
 
-}(CoreLib, Math, undefined));
+}(CoreLib, Math));
 
 
 /* ========================================================================
@@ -1229,11 +1249,21 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
  * ======================================================================== */
 
 
-(function($, undefined, Math){
+(function($, Math){
     'use strict';
 
     var NAME = 'mzui.skin',
         allSkins = {};
+
+    // Turns an arbitrary name into a stable number so the same name always
+    // resolves to the same hue.
+    var hashToNumber = function(str, startIndex) {
+        var val = 0;
+        for(var i = str.length - 1; i >= startIndex; --i) {
+            val += Math.pow(3, i - startIndex) * str.charCodeAt(i);
+        }
+        return val;
+    };
 
     var Skin = function($element, options) {
         var that     = this;
@@ -1259,8 +1289,8 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             skin = skin.split(':');
             skinName = skin[0];
             skin = skin[1];
-            var skinNum = parseInt(skin);
-            if(skinNum !== NaN) skin = skinNum;
+            var skinNum = parseInt(skin, 10);
+            if(!isNaN(skinNum)) skin = skinNum;
         }
 
         if(skin === '' || skin === undefined || skin === 'random') {
@@ -1270,11 +1300,12 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
         } else if($.isStr(skin) && skin.indexOf('random') === 0) {
             allSkins[skin] = skin = Math.round(Math.random() * 360);
         } else if($.isStr(skin) && skin.indexOf('@') === 0) {
-            var val = 0;
-            for(var i = skin.length - 1; i > 0; --i) {
-                val += Math.pow(3, (i - 1)) * skin.charCodeAt(i);
-            }
-            skin = val;
+            skin = hashToNumber(skin, 1);
+        } else if($.isStr(skin) && !$.Color.isColor(skin)) {
+            // Anything that is neither a registered skin nor a colour value is
+            // hashed as well. Passing it to $.Color would throw and abort the
+            // whole [data-skin] pass, leaving every later element unpainted.
+            skin = hashToNumber(skin, 0);
         }
 
         if(skinName) allSkins[skinName] = skin;
@@ -1338,17 +1369,17 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     $(function() {
         $('[data-skin]').skin();
     });
-}(CoreLib, undefined, Math));
+}(CoreLib, Math));
 
 /* ========================================================================
  * MZUI: ajaxform.js
  * https://github.com/easysoft/mzui
  * ========================================================================
- * Copyright (c) 2016-2020 cnezsoft.com; Licensed MIT
+ * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
 
-!(function ($, window, undefined) {
+!(function ($, window) {
     'use strict';
 
     var NAME = 'mzui.ajaxform';
@@ -1362,7 +1393,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                 object[key] = value;
                 return;
             }
-            if(!$.isArray(object[key])){
+            if(!Array.isArray(object[key])){
                 object[key] = [object[key]];
             }
             object[key].push(value);
@@ -1376,7 +1407,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
         }
         var formData = new FormData();
         $.each(object, function(key, value) {
-            if ($.isArray(value)) {
+            if (Array.isArray(value)) {
                 $.each(value, function(index, val) {
                     formData.append(key, val);
                 });
@@ -1394,23 +1425,35 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
         var callEvent = function (name, data) {
             var result;
             var event = $.Event(name);
-            if (!$.isArray(data)) data = [data];
+            if (!Array.isArray(data)) data = [data];
             $form.trigger(event, data);
             result = event.result;
-            if (options && $.isFunction(options[name])) {
+            if (options && typeof options[name] === 'function') {
                 result = options[name].apply($form, data);
             }
             return result;
+        };
+
+        // Messages come from the server, so they are escaped by default. Set the
+        // htmlMessage option (or data-html-message) to render them as markup.
+        var toMessageHtml = function (message) {
+            if (Array.isArray(message)) {
+                if (message.length > 1) {
+                    return '<ul><li>' + $.map(message, toMessageHtml).join('</li><li>') + '</li></ul>';
+                }
+                return toMessageHtml(message[0]);
+            }
+            return options.htmlMessage ? message : $.escapeHtml(message);
         };
 
         var showMessage = function (message) {
             var $message = $form.find('.form-message');
             if ($message.length) {
                 var $content = $message.find('.content');
-                ($content.length ? $content : $message).html(message);
+                ($content.length ? $content : $message).html(toMessageHtml(message));
                 $message.show();
             } else {
-                $.messager.warning(message, { time: 10000 });
+                $.messager.warning(toMessageHtml(message), { time: 10000, html: true });
             }
         };
 
@@ -1435,7 +1478,6 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                 url: options.url || form.action,
                 type: options.type || form.method,
                 processData: false,
-                async: false,
                 contentType: false,
                 dataType: options.dataType || $form.data('type') || 'json',
                 data: convertObjectToFormData(formData),
@@ -1446,16 +1488,23 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                         response = userResponse;
                     }
                     try {
-                        if (typeof response === 'string') response = $.parseJSON(response);
+                        if (typeof response === 'string') response = JSON.parse(response);
                         if (callEvent('onSuccess', response) !== false) {
                             if (response.result === 'success') {
                                 var locate = options.locate || response.locate;
                                 var locateHandler;
                                 if(locate) {
+                                    // location.reload must stay bound to its own
+                                    // location object, detaching it throws
+                                    // "Illegal invocation" once called.
                                     if ((locate === 'parent' || locate === 'top') && window[locate]) {
-                                        locateHandler = window[locate].location.reload;
+                                        locateHandler = function() {
+                                            window[locate].location.reload();
+                                        };
                                     } else if (locate === 'self' || locate === 'reload') {
-                                        locateHandler = window.location.reload;
+                                        locateHandler = function() {
+                                            window.location.reload();
+                                        };
                                     } else {
                                         locateHandler = function() {
                                             window.location.href = locate;
@@ -1475,16 +1524,19 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                                 if (message) {
                                     if ($.isPlainObject(message)) {
                                         $.each(message, function (msgId, msg) {
-                                            if ($.isArray(msg) && msg.length) {
-                                                msg = msg.length > 1 ? ('<ul><li>' + msg.join('</li><li>') + '</li></ul>') : msg[0];
-                                            }
-                                            var $group = $form.find('#' + msgId + ', [name="' + msgId + '"]').closest('.control');
+                                            var msgHtml = toMessageHtml(msg);
+                                            // Matching by property instead of by
+                                            // selector keeps a server-supplied id
+                                            // out of the selector string.
+                                            var $group = $form.find('[name], [id]').filter(function () {
+                                                return this.name === msgId || this.id === msgId;
+                                            }).closest('.control');
                                             if ($group.length) {
                                                 var $msg = $group.find('.help-text');
                                                 if (!$msg.length) {
-                                                    $group.append('<div class="help-text">' + msg + '</div>');
+                                                    $group.append($('<div class="help-text"/>').html(msgHtml));
                                                 } else {
-                                                    $msg.html(msg);
+                                                    $msg.html(msgHtml);
                                                 }
                                                 $group.addClass('has-error');
                                             } else {
@@ -1538,4 +1590,4 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
     $(function () { $('.ajaxform').ajaxform(); });
 
-}(CoreLib, window, undefined));
+}(CoreLib, window));
