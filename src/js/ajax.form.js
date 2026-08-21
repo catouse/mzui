@@ -6,7 +6,7 @@
  * ======================================================================== */
 
 
-!(function ($, window, undefined) {
+!(function ($, window) {
     'use strict';
 
     var NAME = 'mzui.ajaxform';
@@ -217,4 +217,4 @@
 
     $(function () { $('.ajaxform').ajaxform(); });
 
-}(CoreLib, window, undefined));
+}(CoreLib, window));

@@ -74,7 +74,8 @@ $(function() {
                 var $section = $(this);
                 var sectionId = 'section-' + idx;
                 $section.attr('id', sectionId);
-                $tocList.append('<a class="item" data-target="#' + sectionId + '">' + $section.children('.heading').find('.title').text() + '</a>')
+                $tocList.append($('<a class="item"/>').attr('data-target', '#' + sectionId)
+                    .text($section.children('.heading').find('.title').text()));
             });
             $modalHeading.text($('#navs > .active').text());
         },

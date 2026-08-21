@@ -45,7 +45,7 @@ pre {
   border: (1*@rem) solid transparent;
   background-color: rgba(0,0,0,.05);
   word-break: normal;
-  word-wrap: normal;
+  overflow-wrap: normal;
   max-width: 100%;
   overflow: auto;
 
@@ -75,7 +75,7 @@ pre {
     border: @border-width solid @border-color;
     padding: @space-sm/2 @space-sm @space-sm/2 0;
     .box-shadow(~"inset 2rem 0 0 #fbfbfc, inset 2.05rem 0 0 #ececf0");
-    word-wrap: break-word;
+    overflow-wrap: break-word;
     word-break: break-all;
 
     code {white-space: pre-wrap;}

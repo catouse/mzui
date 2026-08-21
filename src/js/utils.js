@@ -52,7 +52,7 @@ if(!window.CoreLib) {
 
         $.fn[fnName].noConflict = function() {
             $.fn[fnName] = old;
-            return this
+            return this;
         };
     };
 
@@ -109,7 +109,7 @@ if(!window.CoreLib) {
     };
 
     $.is$ = function(obj) {
-        return window.jQuery === $ ? (obj instanceof jQuery) : $.zepto.isZ(obj)
+        return window.jQuery === $ ? (obj instanceof window.jQuery) : $.zepto.isZ(obj);
     };
 
     var HTML_ESCAPES = {

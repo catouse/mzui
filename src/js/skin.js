@@ -6,7 +6,7 @@
  * ======================================================================== */
 
 
-(function($, undefined, Math){
+(function($, Math){
     'use strict';
 
     var NAME = 'mzui.skin',
@@ -126,4 +126,4 @@
     $(function() {
         $('[data-skin]').skin();
     });
-}(CoreLib, undefined, Math));
+}(CoreLib, Math));

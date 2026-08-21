@@ -6,7 +6,7 @@
  * ======================================================================== */
 
 
-!(function($, Math, undefined) {
+!(function($, Math) {
     'use strict';
 
     var hexReg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/,
@@ -345,5 +345,5 @@
 
     $.Color = Color;
 
-}(CoreLib, Math, undefined));
+}(CoreLib, Math));
 

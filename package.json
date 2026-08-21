@@ -35,12 +35,19 @@
     "build:all": "gulp default",
     "build:doc": "gulp doc",
     "watch": "gulp watch:dist",
-    "size": "gulp gzipSize:dist"
+    "size": "gulp gzipSize:dist",
+    "lint": "npm run lint:js && npm run lint:less",
+    "lint:js": "eslint src/js gulpfile.js eslint.config.js test",
+    "lint:less": "stylelint \"src/less/**/*.less\"",
+    "pretest": "gulp dist",
+    "test": "node --test test/*.test.js"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.21",
     "cssnano": "^7.1.1",
+    "eslint": "^10.8.1",
     "extend": "^3.0.2",
+    "globals": "^17.11.0",
     "gulp": "^5.0.1",
     "gulp-concat": "^2.6.1",
     "gulp-header": "^2.0.9",
@@ -48,8 +55,12 @@
     "gulp-postcss": "^10.0.0",
     "gulp-rename": "^2.1.0",
     "gulp-terser": "^2.1.0",
+    "jsdom": "^29.1.1",
     "picocolors": "^1.1.1",
-    "postcss": "^8.5.6"
+    "postcss": "^8.5.6",
+    "postcss-less": "^6.0.0",
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard-less": "^4.1.0"
   },
   "files": [
     "dist",

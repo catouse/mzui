@@ -25,25 +25,22 @@ try {
 var typeSet = ['less', 'js', 'resource'],
     lib     = mzui.lib,
     builds  = mzui.builds,
+    // No build date or current year here: the banner has to stay stable so the
+    // same sources always produce byte-identical output, which is what lets CI
+    // check that dist/ matches src/.
     BANNER  = '/*!\n' +
-        ' * {title} - v{version} - {date}\n' +
-        ' * Copyright (c) {year} {author}; Licensed {license}\n' +
+        ' * {title} - v{version}\n' +
+        ' * {repo}\n' +
+        ' * Copyright (c) {author}; Licensed {license}\n' +
         ' */\n\n';
 
-function pad2(num) {
-    return (num < 10 ? '0' : '') + num;
-}
-
-var now       = new Date(),
-    todayText = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+var now = new Date();
 
 var BANNER_OPTONS = {
     title: pkg.title || pkg.name,
     version: pkg.version,
-    date: todayText,
     homepage: pkg.homepage,
     repo: pkg.repository.url,
-    year: String(now.getFullYear()),
     author: pkg.author,
     license: pkg.license
 };

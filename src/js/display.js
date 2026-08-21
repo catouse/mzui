@@ -5,7 +5,7 @@
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-!(function($, undefined, window, document){
+!(function($, window, document){
     'use strict';
 
     var uuid                = 1200,
@@ -251,19 +251,19 @@
                 if($.isStr(placement) && placement[0] == '{') {
                     placement = JSON.parse(placement);
                 }
-                var $body = $('body');
+                var bounding;
                 if($.isPlainObject(placement)) {
                     $target.css(placement);
                 } else if(placement === 'overlay') {
-                    var bounding = $element[0].getBoundingClientRect();
+                    bounding = $element[0].getBoundingClientRect();
                     $target.css({position: 'absolute', left: bounding.left, top: bounding.top, width: bounding.width, height: bounding.height});
                 } else if(placement.indexOf('beside') === 0) {
                     $target.css({position: 'fixed'});
                     placement = placement.split('-');
                     var $win = $(window);
+                    bounding = $element[0].getBoundingClientRect();
                     var beside = placement[1] || 'auto',
                         floatSide = placement[2] || 'center',
-                        bounding = $element[0].getBoundingClientRect(),
                         width = $target.width(),
                         height = $target.height(),
                         wWidth = $win.width(),
@@ -285,7 +285,7 @@
                             beside = 'right';
                         } else if(width <= eLeft) {
                             beside = 'left';
-                        } else beside = 'bottom'
+                        } else beside = 'bottom';
                     }
 
                     var bestLeft = floatStart ? eLeft : (floatEnd ? (eLeft + eWidth) : (eLeft + eWidth/2 - width/2)),
@@ -344,7 +344,7 @@
 
                 var autoHide = options.autoHide;
                 if(autoHide) {
-                    that.animateCall = setTimeout(function(){that.hide()}, $.isNum(autoHide) ? autoHide : 5000);
+                    that.animateCall = setTimeout(function(){that.hide();}, $.isNum(autoHide) ? autoHide : 5000);
                 }
 
                 that.animateCall = setTimeout(function() {
@@ -537,4 +537,4 @@
             Display.dismiss(name);
         });
     });
-}(CoreLib, undefined, window, document));
+}(CoreLib, window, document));
