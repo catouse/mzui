@@ -31,7 +31,7 @@ var typeSet = ['less', 'js', 'resource'],
     BANNER  = '/*!\n' +
         ' * {title} - v{version}\n' +
         ' * {repo}\n' +
-        ' * Copyright (c) {author}; Licensed {license}\n' +
+        ' * Copyright (c) {copyright}; Licensed {license}\n' +
         ' */\n\n';
 
 var now = new Date();
@@ -42,6 +42,8 @@ var BANNER_OPTONS = {
     homepage: pkg.homepage,
     repo: pkg.repository.url,
     author: pkg.author,
+    // Kept in sync with LICENSE, which is the authoritative notice.
+    copyright: pkg.copyright || pkg.author,
     license: pkg.license
 };
 

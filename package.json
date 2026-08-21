@@ -20,11 +20,12 @@
     "url": "https://github.com/easysoft/mzui.git"
   },
   "author": "cnezsoft.com",
+  "copyright": "2016 cnezsoft.com",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/easysoft/mzui/issues"
   },
-  "homepage": "http://zui.sexy/m/",
+  "homepage": "https://easysoft.github.io/mzui/",
   "main": "dist/js/mzui.js",
   "style": "dist/css/mzui.css",
   "engines": {

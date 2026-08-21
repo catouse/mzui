@@ -45,18 +45,6 @@ $(function() {
             $tocList.empty();
         },
         displayed: function(options) {
-            var $parent = $headNav.children('.active');
-            var parentName = $parent.data('pageName');
-            var parentTitle = $parent.text();
-            var $element = $(options.element);
-            var elementName = $element.attr('href').replace('doc/part/', '').replace('examples/', '');
-            var gaOptions = {
-                hitType: 'pageview',
-                page: window.location.pathname + '#' + parentName + '/' + elementName,
-                title: parentTitle + ' > ' + $element.text()
-            };
-            ga('send', gaOptions);
-
             $fabNav.toggleClass('hidden', !$partial.find('.section').children('.heading').children('.title').length);
         }
     });

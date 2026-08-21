@@ -2,7 +2,7 @@
  * MZUI: ajaxform.js
  * https://github.com/easysoft/mzui
  * ========================================================================
- * Copyright (c) 2016-2020 cnezsoft.com; Licensed MIT
+ * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
 

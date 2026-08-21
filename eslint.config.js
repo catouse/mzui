@@ -49,13 +49,12 @@ module.exports = [
         }
     },
     {
-        // doc.js drives the documentation site and runs after jQuery and the
-        // analytics snippet are already on the page.
+        // doc.js drives the documentation site and runs after jQuery is already
+        // on the page.
         files: ['src/js/doc.js'],
         languageOptions: {
             globals: {
-                $: 'readonly',
-                ga: 'readonly'
+                $: 'readonly'
             }
         }
     },

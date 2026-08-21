@@ -2,9 +2,9 @@
 
 为移动端设计，基于 Flex 的 UI 框架。
 
-示例和文档：http://zui.sexy/m/
+示例和文档：https://easysoft.github.io/mzui/
 
-官方 ZUI QQ 群：384135104 项目和计划：http://zui.5upm.com/product-browse-1.html
+官方 ZUI QQ 群：384135104
 
 ## 特色
 
@@ -40,11 +40,11 @@ bower install mzui
 
 可能会带来兼容性问题的特性包括：
 
- * [REM (root em) units](http://caniuse.com/#search=rem)
- * [Flexible Box Layout](http://caniuse.com/#search=flex)
- * [CSS3 2D Transforms](http://caniuse.com/#search=transform)
- * [CSS3 Transitions](http://caniuse.com/#search=transition)
- * [CSS3 Box-shadow](http://caniuse.com/#search=box-shadow)
+ * [REM (root em) units](https://caniuse.com/#search=rem)
+ * [Flexible Box Layout](https://caniuse.com/#search=flex)
+ * [CSS3 2D Transforms](https://caniuse.com/#search=transform)
+ * [CSS3 Transitions](https://caniuse.com/#search=transition)
+ * [CSS3 Box-shadow](https://caniuse.com/#search=box-shadow)
 
 ## 后续计划
 
@@ -60,6 +60,6 @@ bower install mzui
 
 ## 桌面端方案推荐
 
-欢迎使用 [ZUI: http://zui.sexy](http://zui.sexy)。
+欢迎使用 [ZUI](https://openzui.com/)。
 
 
