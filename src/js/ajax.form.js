@@ -93,7 +93,6 @@
                 url: options.url || form.action,
                 type: options.type || form.method,
                 processData: false,
-                async: false,
                 contentType: false,
                 dataType: options.dataType || $form.data('type') || 'json',
                 data: convertObjectToFormData(formData),
@@ -110,10 +109,17 @@
                                 var locate = options.locate || response.locate;
                                 var locateHandler;
                                 if(locate) {
+                                    // location.reload must stay bound to its own
+                                    // location object, detaching it throws
+                                    // "Illegal invocation" once called.
                                     if ((locate === 'parent' || locate === 'top') && window[locate]) {
-                                        locateHandler = window[locate].location.reload;
+                                        locateHandler = function() {
+                                            window[locate].location.reload();
+                                        };
                                     } else if (locate === 'self' || locate === 'reload') {
-                                        locateHandler = window.location.reload;
+                                        locateHandler = function() {
+                                            window.location.reload();
+                                        };
                                     } else {
                                         locateHandler = function() {
                                             window.location.href = locate;

@@ -5,7 +5,11 @@
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-window.CoreLib = window['jQuery'] || window['Zepto'];
+window.CoreLib = window.jQuery || window.Zepto;
+
+if(!window.CoreLib) {
+    throw new Error('MZUI requires jQuery (or Zepto) to be loaded before mzui.js.');
+}
 
 !(function($){
     'use strict';
@@ -21,7 +25,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             result = func.apply(proxy, $.isArray(params) ? params : [params]);
         }
         return result;
-    }
+    };
 
     $.fn.callEvent = function(component, name, params) {
         return $.callEvent(name, component.options ? component.options[name] : null, component, this, params);
