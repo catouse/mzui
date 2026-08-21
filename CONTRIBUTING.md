@@ -2,7 +2,9 @@
 
 ## 开发环境
 
-需要 Node.js 18 或更高版本。
+需要 Node.js 20.19 或更高版本，这是 ESLint 与 Stylelint 的最低要求。构建本身在更低版本上也能工作，但 `npm run lint` 不行。
+
+使用 MZUI 的页面不受此限制，产物是纯粹的 CSS 与 JS 文件。
 
 ```bash
 npm install

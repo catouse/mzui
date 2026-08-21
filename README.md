@@ -31,7 +31,7 @@ bower install mzui
 
 ## 参与开发
 
-需要 Node.js 18 或更高版本。
+需要 Node.js 20.19 或更高版本。
 
 ```
 npm install

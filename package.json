@@ -29,7 +29,7 @@
   "main": "dist/js/mzui.js",
   "style": "dist/css/mzui.css",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "build": "gulp dist",
