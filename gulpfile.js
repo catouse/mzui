@@ -154,7 +154,10 @@ function getBuildSource(build, noZeptoJS) {
     var sources = {
         less: [],
         js: [],
-        resource: []
+        resource: [],
+        // Files contributed by lib entries flagged `optional`, which the user is
+        // expected to supply (see the *custom.* rules in .gitignore).
+        optional: {less: [], js: [], resource: []}
     };
 
     var list = [];
@@ -169,6 +172,9 @@ function getBuildSource(build, noZeptoJS) {
             if (!itemSource[type]) return;
             itemSource[type].forEach(function(file) {
                 if (sources[type].indexOf(file) < 0) sources[type].push(file);
+                if (libItem.optional && sources.optional[type].indexOf(file) < 0) {
+                    sources.optional[type].push(file);
+                }
             });
         });
     });
@@ -234,6 +240,8 @@ function buildJS(name, build, source, bannerContent) {
         if (isFileExist(resolved)) {
             files.push(resolved);
             if (showFileDetail) console.log(pc.italic('         | ' + resolved));
+        } else if (source.optional.js.indexOf(file) > -1) {
+            console.log(pc.gray(pc.italic('         ~ ' + resolved + ' [OPTIONAL, SKIPPED]')));
         } else {
             missing.push(resolved);
             console.log(pc.red(pc.italic('         - ' + resolved + ' [NOT FOUND]')));
@@ -273,6 +281,9 @@ function buildLess(name, build, source, bannerContent) {
         if (isFileExist(resolved)) {
             lessFileContent += '@import "../../' + resolved + '";\n';
             if (showFileDetail) console.log(pc.italic('         | ' + resolved));
+        } else if (source.optional.less.indexOf(file) > -1) {
+            lessFileContent += '// @import "../../' + resolved + '" // OPTIONAL, NOT PROVIDED;\n';
+            console.log(pc.gray(pc.italic('         ~ ' + resolved + ' [OPTIONAL, SKIPPED]')));
         } else {
             missing.push(resolved);
             console.log(pc.red(pc.italic('         - ' + resolved + ' [NOT FOUND]')));
@@ -314,8 +325,12 @@ function buildResource(name, build, source) {
         var resolved = resolveResourcePath(file);
         var sourceConfig = getSourceConfig(resolved);
         if (!isFileExist(sourceConfig.src)) {
-            missing.push(sourceConfig.src);
-            console.log(pc.red(pc.italic('         - ' + sourceConfig.src + ' [NOT FOUND]')));
+            if (source.optional.resource.indexOf(file) > -1) {
+                console.log(pc.gray(pc.italic('         ~ ' + sourceConfig.src + ' [OPTIONAL, SKIPPED]')));
+            } else {
+                missing.push(sourceConfig.src);
+                console.log(pc.red(pc.italic('         - ' + sourceConfig.src + ' [NOT FOUND]')));
+            }
             return null;
         }
         if (showFileDetail) console.log(pc.italic('         | [' + idx + '] ' + resolved));

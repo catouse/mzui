@@ -179,7 +179,7 @@
       "pver": "3.3.1",
       "ver": "1.0.1",
       "src": {
-        "js": ["assets/jquery//jquery-3.3.1.min.js"]
+        "js": ["assets/jquery/jquery-3.3.1.js"]
       },
       "desc": "MZUI的JS组件都依赖于jQuery",
       "website": "http://jquery.com/",
@@ -244,13 +244,9 @@
       "name": "脚手架",
       "src": {"less": ["animations"]}
     },
-    "grid": {
-      "name": "栅格系统",
-      "src": {"less": ["grid"]}
-    },
     "responsive.embed": {
-      "name": "栅格系统",
-      "src": {"less": ["responsive.embed"]}
+      "name": "响应式嵌入内容",
+      "src": {"less": ["responsive-embed"]}
     },
     "typography": {
       "name": "文字排版",
@@ -322,13 +318,6 @@
     "labels": {
       "src": "~.less"
     },
-    "appbar": {
-      "src": "~.less",
-      "dpds": "heading"
-    },
-    "appnav": {
-      "src": "~.less"
-    },
     "list": {
       "src": "~.less"
     },
@@ -352,23 +341,9 @@
       "src": ["~.js", "~.less"],
       "dpds": "display"
     },
-    "ajax.action": {
-      "src": "~.js",
-      "dpds": ["utils.js"]
-    },
     "ajax.form": {
       "src": "~.js",
       "dpds": ["utils.js"]
-    },
-    "transition": {
-      "src": "~.js"
-    },
-    "hammer": {
-      "src": "~.js"
-    },
-    "carousel": {
-      "src": ["~.js", "~.less"],
-      "dpds": ["transition", "hammer"]
     },
     "doc.js": {
       "src": "doc.js"
@@ -377,10 +352,14 @@
       "src": "~/doc.less"
     },
     "custom.js": {
-      "src": "app.custom.js"
+      "src": "app.custom.js",
+      "optional": true,
+      "desc": "用户自定义脚本，由使用者自行提供，未提供时构建会跳过"
     },
     "variables.custom": {
-      "src": "variables.custom.less"
+      "src": "variables.custom.less",
+      "optional": true,
+      "desc": "用户自定义变量，由使用者自行提供，未提供时构建会跳过"
     }
   },
   "builds": {
@@ -389,7 +368,7 @@
       "dest": "dist/",
       "filename": "mzui",
       "subdirectories": true,
-      "includes": ["colorset", "variables", "mixins", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.action", "ajax.form", "code"]
+      "includes": ["colorset", "variables", "mixins", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.form", "code"]
     },
     "dist": {
       "title": "dist",
@@ -403,14 +382,14 @@
       "dest": "dist/",
       "filename": "mzui.with-jquery",
       "subdirectories": true,
-      "includes": ["jquery", "jquery.touch", "colorset", "variables", "mixins", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.action", "ajax.form", "code"]
+      "includes": ["jquery", "jquery.touch", "colorset", "variables", "mixins", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.form", "code"]
     },
     "custom": {
       "title": "Custom edition",
       "dest": "build/",
       "filename": "mzui",
       "subdirectories": true,
-      "includes": ["colorset", "variables", "variables.custom", "mixins", "zepto", "zepto.scroll", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.action", "ajax.form", "code", "custom.js"]
+      "includes": ["colorset", "variables", "variables.custom", "mixins", "zepto", "zepto.scroll", "normalize", "scaffolding", "utilities", "typography", "layout", "animations", "icons", "avatar", "navs", "buttons", "labels", "heading", "list", "table", "forms", "article", "display", "display.plugs", "scrollListener", "color", "skin", "skin.js", "ajax.form", "code", "custom.js"]
     },
     "onlyZepto": {
       "includes": ["zepto.core", "zepto.event", "zepto.touch", "zepto.data", "zepto.ajax", "zepto.form"]
