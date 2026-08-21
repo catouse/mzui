@@ -21,8 +21,8 @@ if(!window.CoreLib) {
             $(relativeElement).trigger(event, params);
             result = event.result;
         }
-        if($.isFunction(func)) {
-            result = func.apply(proxy, $.isArray(params) ? params : [params]);
+        if(typeof func === 'function') {
+            result = func.apply(proxy, Array.isArray(params) ? params : [params]);
         }
         return result;
     };
@@ -44,7 +44,7 @@ if(!window.CoreLib) {
                 if(defaultOptions) options = $.extend(options, defaultOptions);
 
                 if(!data) $this.data(NAME, (data = new _Constructor($this, options)));
-                if(typeof option == 'string') data[option].apply(data, $.isArray(params) ? params : [params]);
+                if(typeof option == 'string') data[option].apply(data, Array.isArray(params) ? params : [params]);
             });
         };
 
@@ -105,11 +105,26 @@ if(!window.CoreLib) {
     };
 
     $.calValue = function(anything, proxy, params) {
-        return $.isFunction(anything) ? anything.apply(proxy, $.isArray(params) ? params : [params]) : anything;
+        return typeof anything === 'function' ? anything.apply(proxy, Array.isArray(params) ? params : [params]) : anything;
     };
 
     $.is$ = function(obj) {
         return window.jQuery === $ ? (obj instanceof jQuery) : $.zepto.isZ(obj)
+    };
+
+    var HTML_ESCAPES = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    $.escapeHtml = function(str) {
+        if(str === null || str === undefined) return '';
+        return String(str).replace(/[&<>"']/g, function(chr) {
+            return HTML_ESCAPES[chr];
+        });
     };
 
     $.isStr = function(x) {

@@ -104,7 +104,7 @@
         var that = this;
         var fillContent = function(content) {
             var template = options.template;
-            if($.isFunction(template)) {
+            if(typeof template === 'function') {
                 content = template(content, options);
             } else if($.isStr(template)) {
                 content = $.format(template, content);
@@ -183,7 +183,7 @@
     };
 
     Display.prototype.show = function(extraOptions, callback) {
-        if($.isFunction(extraOptions)) {
+        if(typeof extraOptions === 'function') {
             callback = extraOptions;
             extraOptions = null;
         }
@@ -249,7 +249,7 @@
             placement = $.calValue(placement, that, options);
             if(placement) {
                 if($.isStr(placement) && placement[0] == '{') {
-                    placement = $.parseJSON(placement);
+                    placement = JSON.parse(placement);
                 }
                 var $body = $('body');
                 if($.isPlainObject(placement)) {
@@ -395,7 +395,7 @@
     };
 
     Display.prototype.hide = function(extraOptions, callback) {
-        if($.isFunction(extraOptions)) {
+        if(typeof extraOptions === 'function') {
             callback = extraOptions;
             extraOptions = null;
         }
@@ -515,7 +515,7 @@
     Display.all = {};
 
     Display.dismiss = function(name, callback) {
-        if($.isFunction(name)) {
+        if(typeof name === 'function') {
             callback = name;
             name = '';
         }

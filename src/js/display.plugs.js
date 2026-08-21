@@ -61,8 +61,12 @@
                 closeButton: isUndefinedThen(options.closeButton, true),
                 template: function(content, options) {
                     var $messager = $(options.source || '<div class="messager list-item"/>');
-                    if(options.icon) $messager.append('<div class="avatar"><i class="icon icon-' + options.icon + '"/></div>');
-                    $messager.append('<div class="title">' + content + '</div>');
+                    if(options.icon) {
+                        $messager.append($('<div class="avatar"/>').append($('<i/>').addClass('icon icon-' + options.icon)));
+                    }
+                    // Content is escaped unless the caller opts into markup.
+                    var $title = $('<div class="title"/>');
+                    $messager.append(options.html ? $title.html(content) : $title.text(content));
                     if(options.closeButton) {
                         $messager.append('<button class="btn muted" type="button" data-dismiss="display"><i class="icon icon-remove"></i></button>');
                     }

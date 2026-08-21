@@ -176,10 +176,10 @@
     },
     "jquery": {
       "name": "jQuery",
-      "pver": "3.3.1",
-      "ver": "1.0.1",
+      "pver": "3.7.1",
+      "ver": "1.0.2",
       "src": {
-        "js": ["assets/jquery/jquery-3.3.1.js"]
+        "js": ["assets/jquery/jquery-3.7.1.js"]
       },
       "desc": "MZUI的JS组件都依赖于jQuery",
       "website": "http://jquery.com/",
