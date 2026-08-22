@@ -2,11 +2,11 @@
  * MZUI: ajaxform.js
  * https://github.com/easysoft/mzui
  * ========================================================================
- * Copyright (c) 2016-2020 cnezsoft.com; Licensed MIT
+ * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
 
-!(function ($, window, undefined) {
+!(function ($, window) {
     'use strict';
 
     var NAME = 'mzui.ajaxform';
@@ -20,7 +20,7 @@
                 object[key] = value;
                 return;
             }
-            if(!$.isArray(object[key])){
+            if(!Array.isArray(object[key])){
                 object[key] = [object[key]];
             }
             object[key].push(value);
@@ -34,7 +34,7 @@
         }
         var formData = new FormData();
         $.each(object, function(key, value) {
-            if ($.isArray(value)) {
+            if (Array.isArray(value)) {
                 $.each(value, function(index, val) {
                     formData.append(key, val);
                 });
@@ -52,23 +52,35 @@
         var callEvent = function (name, data) {
             var result;
             var event = $.Event(name);
-            if (!$.isArray(data)) data = [data];
+            if (!Array.isArray(data)) data = [data];
             $form.trigger(event, data);
             result = event.result;
-            if (options && $.isFunction(options[name])) {
+            if (options && typeof options[name] === 'function') {
                 result = options[name].apply($form, data);
             }
             return result;
+        };
+
+        // Messages come from the server, so they are escaped by default. Set the
+        // htmlMessage option (or data-html-message) to render them as markup.
+        var toMessageHtml = function (message) {
+            if (Array.isArray(message)) {
+                if (message.length > 1) {
+                    return '<ul><li>' + $.map(message, toMessageHtml).join('</li><li>') + '</li></ul>';
+                }
+                return toMessageHtml(message[0]);
+            }
+            return options.htmlMessage ? message : $.escapeHtml(message);
         };
 
         var showMessage = function (message) {
             var $message = $form.find('.form-message');
             if ($message.length) {
                 var $content = $message.find('.content');
-                ($content.length ? $content : $message).html(message);
+                ($content.length ? $content : $message).html(toMessageHtml(message));
                 $message.show();
             } else {
-                $.messager.warning(message, { time: 10000 });
+                $.messager.warning(toMessageHtml(message), { time: 10000, html: true });
             }
         };
 
@@ -93,7 +105,6 @@
                 url: options.url || form.action,
                 type: options.type || form.method,
                 processData: false,
-                async: false,
                 contentType: false,
                 dataType: options.dataType || $form.data('type') || 'json',
                 data: convertObjectToFormData(formData),
@@ -104,16 +115,23 @@
                         response = userResponse;
                     }
                     try {
-                        if (typeof response === 'string') response = $.parseJSON(response);
+                        if (typeof response === 'string') response = JSON.parse(response);
                         if (callEvent('onSuccess', response) !== false) {
                             if (response.result === 'success') {
                                 var locate = options.locate || response.locate;
                                 var locateHandler;
                                 if(locate) {
+                                    // location.reload must stay bound to its own
+                                    // location object, detaching it throws
+                                    // "Illegal invocation" once called.
                                     if ((locate === 'parent' || locate === 'top') && window[locate]) {
-                                        locateHandler = window[locate].location.reload;
+                                        locateHandler = function() {
+                                            window[locate].location.reload();
+                                        };
                                     } else if (locate === 'self' || locate === 'reload') {
-                                        locateHandler = window.location.reload;
+                                        locateHandler = function() {
+                                            window.location.reload();
+                                        };
                                     } else {
                                         locateHandler = function() {
                                             window.location.href = locate;
@@ -133,16 +151,19 @@
                                 if (message) {
                                     if ($.isPlainObject(message)) {
                                         $.each(message, function (msgId, msg) {
-                                            if ($.isArray(msg) && msg.length) {
-                                                msg = msg.length > 1 ? ('<ul><li>' + msg.join('</li><li>') + '</li></ul>') : msg[0];
-                                            }
-                                            var $group = $form.find('#' + msgId + ', [name="' + msgId + '"]').closest('.control');
+                                            var msgHtml = toMessageHtml(msg);
+                                            // Matching by property instead of by
+                                            // selector keeps a server-supplied id
+                                            // out of the selector string.
+                                            var $group = $form.find('[name], [id]').filter(function () {
+                                                return this.name === msgId || this.id === msgId;
+                                            }).closest('.control');
                                             if ($group.length) {
                                                 var $msg = $group.find('.help-text');
                                                 if (!$msg.length) {
-                                                    $group.append('<div class="help-text">' + msg + '</div>');
+                                                    $group.append($('<div class="help-text"/>').html(msgHtml));
                                                 } else {
-                                                    $msg.html(msg);
+                                                    $msg.html(msgHtml);
                                                 }
                                                 $group.addClass('has-error');
                                             } else {
@@ -196,4 +217,4 @@
 
     $(function () { $('.ajaxform').ajaxform(); });
 
-}(CoreLib, window, undefined));
+}(CoreLib, window));

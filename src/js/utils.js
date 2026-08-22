@@ -5,7 +5,11 @@
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-window.CoreLib = window['jQuery'] || window['Zepto'];
+window.CoreLib = window.jQuery || window.Zepto;
+
+if(!window.CoreLib) {
+    throw new Error('MZUI requires jQuery (or Zepto) to be loaded before mzui.js.');
+}
 
 !(function($){
     'use strict';
@@ -17,11 +21,11 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
             $(relativeElement).trigger(event, params);
             result = event.result;
         }
-        if($.isFunction(func)) {
-            result = func.apply(proxy, $.isArray(params) ? params : [params]);
+        if(typeof func === 'function') {
+            result = func.apply(proxy, Array.isArray(params) ? params : [params]);
         }
         return result;
-    }
+    };
 
     $.fn.callEvent = function(component, name, params) {
         return $.callEvent(name, component.options ? component.options[name] : null, component, this, params);
@@ -40,7 +44,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
                 if(defaultOptions) options = $.extend(options, defaultOptions);
 
                 if(!data) $this.data(NAME, (data = new _Constructor($this, options)));
-                if(typeof option == 'string') data[option].apply(data, $.isArray(params) ? params : [params]);
+                if(typeof option == 'string') data[option].apply(data, Array.isArray(params) ? params : [params]);
             });
         };
 
@@ -48,7 +52,7 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
 
         $.fn[fnName].noConflict = function() {
             $.fn[fnName] = old;
-            return this
+            return this;
         };
     };
 
@@ -101,11 +105,26 @@ window.CoreLib = window['jQuery'] || window['Zepto'];
     };
 
     $.calValue = function(anything, proxy, params) {
-        return $.isFunction(anything) ? anything.apply(proxy, $.isArray(params) ? params : [params]) : anything;
+        return typeof anything === 'function' ? anything.apply(proxy, Array.isArray(params) ? params : [params]) : anything;
     };
 
     $.is$ = function(obj) {
-        return window.jQuery === $ ? (obj instanceof jQuery) : $.zepto.isZ(obj)
+        return window.jQuery === $ ? (obj instanceof window.jQuery) : $.zepto.isZ(obj);
+    };
+
+    var HTML_ESCAPES = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    $.escapeHtml = function(str) {
+        if(str === null || str === undefined) return '';
+        return String(str).replace(/[&<>"']/g, function(chr) {
+            return HTML_ESCAPES[chr];
+        });
     };
 
     $.isStr = function(x) {

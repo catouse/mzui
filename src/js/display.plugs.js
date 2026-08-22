@@ -5,7 +5,7 @@
  * Copyright (c) 2016 cnezsoft.com; Licensed MIT
  * ======================================================================== */
 
-!(function($, undefined){
+!(function($){
     'use strict';
 
     if(!$.Display) {
@@ -25,8 +25,7 @@
 
     $.Display.plugs({
         dropdown: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 backdrop: isUndefinedThen(options.backdrop, 'clean'),
                 source: options.target ? null : function() {
@@ -39,8 +38,7 @@
             });
         },
         popover: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 arrow: isUndefinedThen(options.arrow, true),
                 backdrop: isUndefinedThen(options.backdrop, 'clean'),
@@ -53,7 +51,6 @@
             });
         },
         messager: function(options) {
-            var that = this;
             return $.extend(options, {
                 autoHide: isUndefinedThen(options.autoHide, true),
                 animate: (options.animate === undefined || options.animate === true) ? 'scale-suggest fade' : options.animate,
@@ -61,8 +58,12 @@
                 closeButton: isUndefinedThen(options.closeButton, true),
                 template: function(content, options) {
                     var $messager = $(options.source || '<div class="messager list-item"/>');
-                    if(options.icon) $messager.append('<div class="avatar"><i class="icon icon-' + options.icon + '"/></div>');
-                    $messager.append('<div class="title">' + content + '</div>');
+                    if(options.icon) {
+                        $messager.append($('<div class="avatar"/>').append($('<i/>').addClass('icon icon-' + options.icon)));
+                    }
+                    // Content is escaped unless the caller opts into markup.
+                    var $title = $('<div class="title"/>');
+                    $messager.append(options.html ? $title.html(content) : $title.text(content));
                     if(options.closeButton) {
                         $messager.append('<button class="btn muted" type="button" data-dismiss="display"><i class="icon icon-remove"></i></button>');
                     }
@@ -74,8 +75,7 @@
             });
         },
         modal: function(options) {
-            var that = this,
-                oldSource = options.source;
+            var oldSource = options.source;
             return $.extend(options, {
                 backdrop: isUndefinedThen(options.backdrop, 'modal-backdrop fade'),
                 source: options.target ? null : function() {
@@ -126,4 +126,4 @@
         };
     });
     $.messager = messager;
-}(CoreLib, undefined));
+}(CoreLib));

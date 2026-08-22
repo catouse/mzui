@@ -6,11 +6,21 @@
  * ======================================================================== */
 
 
-(function($, undefined, Math){
+(function($, Math){
     'use strict';
 
     var NAME = 'mzui.skin',
         allSkins = {};
+
+    // Turns an arbitrary name into a stable number so the same name always
+    // resolves to the same hue.
+    var hashToNumber = function(str, startIndex) {
+        var val = 0;
+        for(var i = str.length - 1; i >= startIndex; --i) {
+            val += Math.pow(3, i - startIndex) * str.charCodeAt(i);
+        }
+        return val;
+    };
 
     var Skin = function($element, options) {
         var that     = this;
@@ -36,8 +46,8 @@
             skin = skin.split(':');
             skinName = skin[0];
             skin = skin[1];
-            var skinNum = parseInt(skin);
-            if(skinNum !== NaN) skin = skinNum;
+            var skinNum = parseInt(skin, 10);
+            if(!isNaN(skinNum)) skin = skinNum;
         }
 
         if(skin === '' || skin === undefined || skin === 'random') {
@@ -47,11 +57,12 @@
         } else if($.isStr(skin) && skin.indexOf('random') === 0) {
             allSkins[skin] = skin = Math.round(Math.random() * 360);
         } else if($.isStr(skin) && skin.indexOf('@') === 0) {
-            var val = 0;
-            for(var i = skin.length - 1; i > 0; --i) {
-                val += Math.pow(3, (i - 1)) * skin.charCodeAt(i);
-            }
-            skin = val;
+            skin = hashToNumber(skin, 1);
+        } else if($.isStr(skin) && !$.Color.isColor(skin)) {
+            // Anything that is neither a registered skin nor a colour value is
+            // hashed as well. Passing it to $.Color would throw and abort the
+            // whole [data-skin] pass, leaving every later element unpainted.
+            skin = hashToNumber(skin, 0);
         }
 
         if(skinName) allSkins[skinName] = skin;
@@ -115,4 +126,4 @@
     $(function() {
         $('[data-skin]').skin();
     });
-}(CoreLib, undefined, Math));
+}(CoreLib, Math));

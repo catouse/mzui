@@ -6,7 +6,7 @@
  * ======================================================================== */
 
 
-!(function($, Math, undefined) {
+!(function($, Math) {
     'use strict';
 
     var hexReg = /^#([0-9a-fA-f]{3}|[0-9a-fA-f]{6})$/,
@@ -287,7 +287,7 @@
     }
 
     function isColor(hex) {
-        return typeof(hex) === STR_STRING && (hex.toLowerCase() === 'transparent' || hexReg.test($.trim(hex.toLowerCase())));
+        return typeof(hex) === STR_STRING && (hex.toLowerCase() === 'transparent' || hexReg.test(hex.toLowerCase().trim()));
     }
 
     function hslToRgb(hsl) {
@@ -345,5 +345,5 @@
 
     $.Color = Color;
 
-}(CoreLib, Math, undefined));
+}(CoreLib, Math));
 
